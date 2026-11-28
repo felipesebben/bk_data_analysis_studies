@@ -27,7 +27,7 @@ For each source answer:
   - Virginia: precinct level, with locality (county or independent city) and district IDs.
   - Texas: county × district piece (a county split among districts has one piece per district; Harris has 9). Each candidate has a party code (`DEM`/`REP`) and votes (`V`; `EV` is probably early votes).
   - Georgia: county × contest × candidate (`County Results` sheet), total votes only. Party is `Rep`/`Dem`/`Ind`. Vote modes exist only statewide (`Total Votes by Group` sheet).
-  - Ohio: wide table, one row per county and one column per candidate, under merged office/district headers. Two total rows (totals, percentages) sit above the county rows and must be skipped.
+  - Ohio: wide table, one row per county and one column per candidate, under merged office/district headers. Two total rows (totals, percentages) sit above the county rows and must be skipped. Sheet `U.S. Congress`: row 1 office headers (merged), row 2 column names, rows 5-92 counties; columns A-H are county information, I-O the Senate race, P-BD the 15 House districts. Cells are integers.
 - How it was collected:
   - Virginia: CSV file downloaded manually.
   - Texas: JSON from the app's own API. Found by opening the app's main JS file and searching for `api`. Payload is base64-encoded JSON.
@@ -75,6 +75,8 @@ For each source answer:
   - Texas: `mode` is only `TOTAL`.
   - Georgia: 2 `US HOUSE` rows belong to the pseudo-county `STATE FLOATING` (no `county_fips`, districts 6 and 11, 0.2% of House votes). They can't be assigned to a county, so they drop out. `mode` is only `TOTAL`, no `special = TRUE` House rows, no `*`.
   - Ohio: every precinct lists all 15 U.S. House districts, 94% of rows with 0 votes. Filter `votes > 0` before deriving county districts.
+  - Ohio: 26 of 88 counties have a different set of districts in 2026 than in 2024 (see Findings in `data_availability.md`).
+  - Ohio: downloaded by hand on 2026-11-28 (`data/raw/results_2026/oh_2026_general_2026-11-28.xlsx`); the site returns 403 to automated requests, so the Collect step stays manual for Ohio.
 
 ### Comments
 
