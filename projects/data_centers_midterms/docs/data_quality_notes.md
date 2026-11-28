@@ -20,12 +20,14 @@ For each source answer:
   - Virginia: Virginia Department of Elections results site, one CSV with all races.
   - Texas: Texas Secretary of State election-night results app (2025-current), all races. No download button.
   - Georgia: Georgia Secretary of State results site (same platform as Virginia), one Excel file with statewide and county sheets.
+  - Ohio: Ohio Secretary of State live results site, one Excel file with all November 2026 contests, one tab per election group. Unofficial.
 - Coverage: statewide results for each state. Check each state's status (official or not).
   - Texas: 254/254 counties reporting; unofficial. Official canvass reports are listed in the API but not yet published.
 - Unit and level: may vary across states.
   - Virginia: precinct level, with locality (county or independent city) and district IDs.
   - Texas: county × district piece (a county split among districts has one piece per district; Harris has 9). Each candidate has a party code (`DEM`/`REP`) and votes (`V`; `EV` is probably early votes).
   - Georgia: county × contest × candidate (`County Results` sheet), total votes only. Party is `Rep`/`Dem`/`Ind`. Vote modes exist only statewide (`Total Votes by Group` sheet).
+  - Ohio: wide table, one row per county and one column per candidate, under merged office/district headers. Two total rows (totals, percentages) sit above the county rows and must be skipped.
 - How it was collected:
   - Virginia: CSV file downloaded manually.
   - Texas: JSON from the app's own API. Found by opening the app's main JS file and searching for `api`. Payload is base64-encoded JSON.
@@ -65,12 +67,14 @@ For each source answer:
   - Virginia: file `2024-va-precinct-general`, downloaded 2026-11-20.
   - Texas: file `2024-tx-precinct-general` (Dataverse file ID 13731167), checked 2026-11-21.
   - Georgia: file `2024-ga-precinct-general` (Dataverse file ID 13731164), checked 2026-11-21.
+  - Ohio: file `2024-oh-precinct-general` (Dataverse file ID 13731161), checked 2026-11-28.
 - Known problems found:
   - District codes have 3 digits here, while Virginia's 2026 results store them as a single digit. Standardize before joining.
   - Texas: 960 `US HOUSE` rows have `special = TRUE`, from a special U.S. House election held on the same day. Drop them, or the same voters are counted twice.
   - Texas: a loose "HOUSE" filter also catches `STATE HOUSE` (150 districts). Filter on `office == "US HOUSE"` exactly (38 districts).
   - Texas: `mode` is only `TOTAL`.
   - Georgia: 2 `US HOUSE` rows belong to the pseudo-county `STATE FLOATING` (no `county_fips`, districts 6 and 11, 0.2% of House votes). They can't be assigned to a county, so they drop out. `mode` is only `TOTAL`, no `special = TRUE` House rows, no `*`.
+  - Ohio: every precinct lists all 15 U.S. House districts, 94% of rows with 0 votes. Filter `votes > 0` before deriving county districts.
 
 ### Comments
 
