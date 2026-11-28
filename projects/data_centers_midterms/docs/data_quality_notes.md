@@ -22,6 +22,7 @@ For each source answer:
   - Georgia: Georgia Secretary of State results site (same platform as Virginia), one Excel file with statewide and county sheets.
   - Ohio: Ohio Secretary of State live results site, one Excel file with all November 2026 contests, one tab per election group. Unofficial.
   - Arizona: Arizona results site (Enhanced Voting platform), one Excel file with all contests. Official, last updated 2026-11-23 7:14 PM.
+  - Iowa: Iowa Secretary of State results site, detailed Excel (one sheet per contest) and summary CSV. Official, last updated 2026-11-24 1:42 PM.
   - Oregon: Oregon Secretary of State results site (with the county clerks' association), CSV exports statewide and per county. Unofficial, last updated 2026-11-28 12:15 PM PT. Site statistics: 2,010,140 ballots counted, 3,104,929 active registered voters (64.74%). No write-in results.
 - Coverage: statewide results for each state. Check each state's status (official or not).
   - Texas: 254/254 counties reporting; unofficial. Official canvass reports are listed in the API but not yet published.
@@ -38,6 +39,7 @@ For each source answer:
   - Virginia: https://enr.elections.virginia.gov/cdn/results/d2c804ee-4ec2-46bb-91d7-5b41526eab03/Election%20Results_ab226c36-0939-4ded-a2a0-84d95c8b7ae3.csv (checked 2026-11-20; the site says last updated 2026-11-19). The file name contains random codes, so the link may change when results are updated.
   - Arizona: https://app.enhancedvoting.com/cdn/results/01000000-0496-9e5d-0291-08dbda35db79/All%20Results_615b7b36-8aa0-4d53-b794-893ba26c4528.xlsx (downloaded by hand 2026-11-28, saved as `data/raw/results_2026/az_2026_general_2026-11-28.xlsx`).
   - Oregon: https://results.oregonvotes.gov/ResultsExport.aspx (buttons only, no file URL). Statewide export saved as `data/raw/results_2026/or_2026_general_2026-11-28.csv`, downloaded by hand 2026-11-28.
+  - Iowa: https://electionresults.iowa.gov/IA/127077/web.345435/#/summary (downloaded by hand 2026-11-28; `detailxlsx.zip` and `summary.zip`, unzipped and saved as `data/raw/results_2026/ia_2026_general_2026-11-28.xlsx` and `ia_2026_summary_2026-11-28.csv`).
   - Texas: base `https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr/`, endpoints `electionConstants` (list of elections; 2026 General = ID `53815`) and `election/countyInfo/53815` (county results). Checked 2026-11-21; the API says last updated 2026-11-04 22:48:37, data version `enr/53815/117/`.
   - Georgia: https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_b4156d6b-fdd0-46b8-885a-2cb1b8c0349b.xlsx (checked 2026-11-21, rechecked 2026-11-28). Random codes in the link, as in Virginia, so it may change when results are updated.
     - **Official results.** On 2026-11-28 the results page (https://results.sos.ga.gov/results/public/Georgia/elections/11032026GeneralAndSpecialElection) said "Official Results", last updated 2026-11-20 12:50 PM. The link was unchanged, and the file was identical, cell by cell, to the 2026-11-21 copy. So the file checked on 2026-11-21 was already the final version. Georgia is the first state in the project with certified results.
@@ -74,6 +76,7 @@ For each source answer:
   - Ohio: file `2024-oh-precinct-general` (Dataverse file ID 13731161), checked 2026-11-28.
   - Arizona: file `2024-az-precinct-general` (Dataverse file ID 13731136), checked 2026-11-28.
   - Oregon: file `2024-or-precinct-general` (Dataverse file ID 13731150), checked 2026-11-28.
+  - Iowa: file `2024-ia-precinct-general` (Dataverse file ID 13731166), checked 2026-11-28.
 - Known problems found:
   - District codes have 3 digits here, while Virginia's 2026 results store them as a single digit. Standardize before joining.
   - Texas: 960 `US HOUSE` rows have `special = TRUE`, from a special U.S. House election held on the same day. Drop them, or the same voters are counted twice.
@@ -86,6 +89,8 @@ For each source answer:
   - Oregon 2024: blank or inconsistent `party_detailed` / `party_simplified` (about a third of candidate rows blank). Assign party by district and candidate name. Drop `TOTAL VOTES CAST`, `CAST VOTES`, `OVERVOTES`, `UNDERVOTES`.
   - Oregon 2026: statewide export has no county column; `PrecinctsReporting` values look inconsistent (`0/218` for District 1).
   - Oregon 2026 county exports: no county column (take it from the file name), and a trailing comma in data rows (read with `index_col=False`). Candidate figures checked against the statewide file for Multnomah: all 10 House lines match a statewide line and none exceeds it.
+  - Iowa 2026: no party in the county workbook (join from the summary CSV); drop the `Total:` row; use `Total Votes` columns only.
+  - Iowa 2024: sum the `ELECTION DAY` and `ABSENTEE` modes.
   - Ohio: 26 of 88 counties have a different set of districts in 2026 than in 2024 (see Findings in `data_availability.md`).
   - Ohio: downloaded by hand on 2026-11-28 (`data/raw/results_2026/oh_2026_general_2026-11-28.xlsx`); the site returns 403 to automated requests, so the Collect step stays manual for Ohio.
   - Ohio: the unofficial file leaves 102,148 UOCAVA absentee and provisional ballots outstanding (columns G and H add up to the same figure as the page). The numbers should change in the official canvass: look for the official file before the Collect step.
