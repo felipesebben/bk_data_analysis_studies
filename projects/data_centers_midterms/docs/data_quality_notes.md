@@ -77,6 +77,8 @@ For each source answer:
   - Ohio: every precinct lists all 15 U.S. House districts, 94% of rows with 0 votes. Filter `votes > 0` before deriving county districts.
   - Ohio: 26 of 88 counties have a different set of districts in 2026 than in 2024 (see Findings in `data_availability.md`).
   - Ohio: downloaded by hand on 2026-11-28 (`data/raw/results_2026/oh_2026_general_2026-11-28.xlsx`); the site returns 403 to automated requests, so the Collect step stays manual for Ohio.
+  - Ohio: the unofficial file leaves 102,148 UOCAVA absentee and provisional ballots outstanding (columns G and H add up to the same figure as the page). The numbers should change in the official canvass: look for the official file before the Collect step.
+  - Ohio: no last-updated time on the page. Closest evidence: the Excel file's internal date, 2026-11-13 16:42:08.
 
 ### Comments
 
