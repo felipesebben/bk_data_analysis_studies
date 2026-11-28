@@ -87,6 +87,16 @@ Not needed now. Fill in once the 2024–2026 sources are settled.
 - **Redistricting:** Multnomah has Districts 1, 3 and 5 in both 2024 and 2026. TODO: check the other 35 counties in the Collect step.
 - **Not needed:** the `Legislative Export` covers only the state legislature (75 State Senator and State Representative contests, checked 2026-11-28), not Congress.
 
+### Virginia (checked against 2024 on 2026-11-28)
+
+- **File unchanged since 2026-11-20:** the CSV downloaded on 2026-11-28 is byte-for-byte identical (same SHA-1) to the copy downloaded on 2026-11-20 at 07:22. Status on the page not rechecked.
+- **Encoding:** the CSV is not UTF-8; read it with `encoding="latin1"`.
+- **County codes confirmed:** `51` + `LocalityCode` padded to 3 digits gives 133 codes, exactly the 133 `county_fips` in MEDSL 2024, with matching names. The rule noted on 2026-11-20 holds for every locality.
+- **House rows:** `DistrictType == "congressional"` (11 districts, `DistrictName` `01`-`11`). Every district has a Democratic and a Republican candidate. Write-in rows (`WRITE IN VOTES`) have a blank `TOTAL_VOTES`.
+- **The `United States Of America` rows** are the U.S. Senate race (`DistrictType` `state`). This closes the TODO in `data_quality_notes.md`.
+- **No real redistricting:** 132 of 133 localities have the same districts. The exception, Bedford County, is an artifact: its District 6 piece is one precinct plus provisionals, 0.01% of the county's 2024 House votes, and it is listed in 2026 too but with no votes, so a `votes > 0` filter drops it. 10 localities are split in both years.
+- **Lesson for the `districts_changed` flag:** the `votes > 0` filter is needed for zero-padded files (MEDSL Ohio) but creates false changes where a tiny piece gets 0 votes. Define the flag on districts *listed* for the county, filter zero-padding only where a file needs it, and check any flagged county by hand.
+
 ### Iowa (2026-11-28)
 
 - **Party is in a different file** from the county results: join the summary CSV to the workbook on district and candidate name. Candidates without a party there (independents, write-ins) don't affect R / (R + D).

@@ -44,12 +44,13 @@ For each source answer:
   - Georgia: https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_b4156d6b-fdd0-46b8-885a-2cb1b8c0349b.xlsx (checked 2026-11-21, rechecked 2026-11-28). Random codes in the link, as in Virginia, so it may change when results are updated.
     - **Official results.** On 2026-11-28 the results page (https://results.sos.ga.gov/results/public/Georgia/elections/11032026GeneralAndSpecialElection) said "Official Results", last updated 2026-11-20 12:50 PM. The link was unchanged, and the file was identical, cell by cell, to the 2026-11-21 copy. So the file checked on 2026-11-21 was already the final version. Georgia is the first state in the project with certified results.
 - Known problems found:
-  - Virginia: some rows have `United States Of America` as `DistrictName`. TODO: check which offices these rows belong to (probably races elected statewide or nationwide, which the `US HOUSE` filter removes).
+  - Virginia: some rows have `United States Of America` as `DistrictName`. Checked 2026-11-28: they are all U.S. Senate rows (`DistrictType` `state`). Filter House rows on `DistrictType == "congressional"`.
   - Virginia: the `Locality` code is the county part of the FIPS code with the leading zeros dropped. Evidence: Accomack County = `1` (FIPS 51001), Fairfax County = `59` (FIPS 51059), Alexandria city = `510` (FIPS 51510).
     - Fix in the prepare step: pad the code to 3 digits and add the state code in front (`51` + `001` = `51001`).
     - Take the state codes from an official source, not typed by hand: the MEDSL 2024 files have `state_po` and `state_fips`, which give a lookup table from state abbreviation to state FIPS code (VA → `51`).
     - Keep all FIPS codes as text, not numbers. Stored as a number, Arizona's `04` becomes `4` and breaks the 5-digit code.
     - Check: every 5-digit code built for 2026 must also appear in the 2024 file and in the TIGER county shapes. A code that doesn't match points to a padding error or a special case.
+  - Virginia: read with `encoding="latin1"`. Locality code to FIPS confirmed for all 133 localities against MEDSL 2024. Write-in rows have a blank `TOTAL_VOTES`.
   - Texas: county IDs are 1–254 in the SOS's own alphabetical order, not FIPS.
     - The formula `48 + (2 × id − 1)` works for 244 counties and fails for 9 (Madison through McMullen, IDs 154–162): Census FIPS sorts "Mc" as "Mac", before Madison; the SOS list does not. Checked against the MEDSL 2024 Texas file.
     - Fix in the prepare step: join to FIPS on county name, not on a formula. One name differs: SOS `LASALLE` vs MEDSL `LA SALLE`. Check that all 254 counties match.
