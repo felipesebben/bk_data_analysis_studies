@@ -90,7 +90,7 @@ For each source answer:
   - Oregon 2026: statewide export has no county column; `PrecinctsReporting` values look inconsistent (`0/218` for District 1).
   - Oregon 2026 county exports: no county column (take it from the file name), and a trailing comma in data rows (read with `index_col=False`). Candidate figures checked against the statewide file for Multnomah: all 10 House lines match a statewide line and none exceeds it.
   - Iowa 2026: no party in the county workbook (join from the summary CSV); drop the `Total:` row; use `Total Votes` columns only.
-  - Iowa 2024: sum the `ELECTION DAY` and `ABSENTEE` modes.
+  - Iowa 2024: sum the `ELECTION DAY` and `ABSENTEE` modes. `US HOUSE` rows with no candidate name (3,306) are all write-ins.
   - Ohio: 26 of 88 counties have a different set of districts in 2026 than in 2024 (see Findings in `data_availability.md`).
   - Ohio: downloaded by hand on 2026-11-28 (`data/raw/results_2026/oh_2026_general_2026-11-28.xlsx`); the site returns 403 to automated requests, so the Collect step stays manual for Ohio.
   - Ohio: the unofficial file leaves 102,148 UOCAVA absentee and provisional ballots outstanding (columns G and H add up to the same figure as the page). The numbers should change in the official canvass: look for the official file before the Collect step.

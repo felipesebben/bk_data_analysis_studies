@@ -85,7 +85,7 @@ Not needed now. Fill in once the 2024–2026 sources are settled.
 - **Filter on `ContestName` starting with `US Representative`:** county files also hold state legislature and local contests.
 - **`PrecinctsReporting` in the county file** repeats the statewide value for District 1 (`0/218`), so it looks district-wide, not county-specific.
 - **Redistricting:** Multnomah has Districts 1, 3 and 5 in both 2024 and 2026. TODO: check the other 35 counties in the Collect step.
-- **Not needed:** the `Legislative Export` appears (from its name; not checked) to cover the state legislature, not Congress.
+- **Not needed:** the `Legislative Export` covers only the state legislature (75 State Senator and State Representative contests, checked 2026-11-28), not Congress.
 
 ### Iowa (2026-11-28)
 
