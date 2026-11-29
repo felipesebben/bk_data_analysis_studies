@@ -45,7 +45,7 @@ A negative swing means Republicans lost share.
 - **Counties split across districts.** R and D votes are added up across all district pieces in a county, and the two-party share is computed from these totals.
 - **Uncontested races.** A race is uncontested when one of the two major parties has no candidate. Races between two candidates of the same party (D vs. D or R vs. R, possible in the top-two states California and Washington) also count as uncontested.
   - A county-district piece is used only if its race was contested in **both** 2024 and 2026. A race that is uncontested in one year makes the swing meaningless, because the change comes from the ballot and not from voters.
-  - If a district's boundaries changed, so its piece of the county can't be matched across the two years, the whole county is dropped.
+  - **Redistricted counties are kept** (changed 2026-11-28). In a county whose set of districts changed between 2024 and 2026, pieces can't be matched across years, so the rule is applied to the whole county: it is used only if every race covering it was contested in 2024 **and** every race covering it was contested in 2026. Each county gets a `districts_changed` flag, used in the robustness checks (section 9, item 3).
   - All dropped counties and pieces are listed in the data-quality note.
 
 ## 4. Treatment
@@ -82,9 +82,31 @@ Let **d** = mean swing in counties with data centers − mean swing in counties 
 
 ## 7. Sample
 
-The state inclusion rule will be set after the data-availability check (Task 2) and before any swing is computed. Checking whether data exist is allowed; looking at results is not.
+### State inclusion rule
 
-The download date of the 2026 results is recorded, because provisional numbers can change until each state certifies.
+Set on 2026-11-28, after the data-availability check (Task 2) and before any swing was computed. Details for each state are in `docs/data_availability.md`.
+
+A state is included if its election office publishes 2026 House results that pass all four checks:
+
+1. **County level:** results by county, or by county × district piece that add up to counties.
+2. **Complete:** every county in the state is present.
+3. **Parties identifiable:** the Republican and Democratic candidates' votes can be told apart.
+4. **Verifiable:** the numbers can be extracted reliably, in any format (CSV, Excel, JSON, PDF). The extracted county figures must add up to the totals the state publishes for each district.
+
+Unofficial results are accepted. Several official files from one state can be combined (for example, one export per county) if together they pass check 4.
+
+2024 results come from the MEDSL 2024 precinct files (doi:10.7910/DVN/NYTPDU), added up by county.
+
+**Applied on 2026-11-28:** all seven checked states pass: Virginia, Texas, Georgia, Ohio, Arizona, Oregon and Iowa. States not yet checked are not in this version. A state added later must pass the same rule, and the addition is logged below.
+
+### Freeze date and two runs
+
+- **Run 1 (provisional):** uses each state's latest file as of the **freeze date, 2026-11-28**. Status at that date: official in Georgia, Arizona and Iowa; unofficial in Virginia, Texas, Ohio and Oregon. Ohio still had 102,148 absentee and provisional ballots outstanding.
+- **Run 2 (confirmation):** the same code and rules, re-run in 2027 on certified results (official state canvasses or a consolidated source such as MEDSL's 2026 release).
+- **The design is locked before Run 1.** No rule in this file changes after Run 1 results are seen, unless the change is logged as made after seeing results. Any analysis added that way is reported as exploratory.
+- Both runs are reported, together with any difference between them.
+
+The exact file URL and download date of every file are recorded in `docs/data_quality_notes.md`.
 
 ## 8. What would change my mind
 
@@ -100,7 +122,12 @@ The download date of the 2026 results is recorded, because provisional numbers c
 
 1. The test repeated within a few large states with many treated counties.
 2. **Placebo:** the same test on the 2020 → 2022 swing, before data centers were a political issue. A difference there would suggest a long-running trend, not a reaction to data centers.
-3. Only counties that lie entirely inside one district whose boundaries didn't change between 2024 and 2026. Both results are reported. Whether they agree is part of the finding.
+3. **Redistricting** (expanded 2026-11-28). The main test keeps redistricted counties (section 3). It is repeated:
+   - (a) without counties whose set of districts changed between 2024 and 2026 (`districts_changed`). The flag is built from the districts listed for each county in each year, and every flagged county is checked by hand: a tiny piece with no votes can create a false change (see Virginia, Bedford County, in `docs/data_availability.md`);
+   - (b) without Texas and Ohio, the two states with new congressional maps in 2026;
+   - (c) only with counties that lie entirely inside one district whose boundaries didn't change between 2024 and 2026.
+
+   All results are reported. Whether they agree is part of the finding.
 4. The treatment versions in section 4.
 5. **Check on dropped races:** compare the share of county-district pieces dropped as uncontested in counties with and without data centers. If the shares are similar, dropping them doesn't bias the comparison. If they differ, data centers may have affected whether races were contested (open question 13), and this is reported as a limitation.
 
@@ -158,3 +185,5 @@ Each question says what is asked, why it matters, and when it can be addressed (
 | Date | Change | Reason |
 |------|--------|--------|
 | 2026-11-14 | First version | Pre-registration before looking at results |
+| 2026-11-28 | Section 7: state inclusion rule written (four checks; unofficial results accepted); freeze date 2026-11-28; Run 1 provisional, Run 2 on certified results in 2027 | Data-availability check finished for 7 states. No swing had been computed and no results had been analysed. (Two vote figures from Oregon appeared in raw tool output on 2026-11-28; they were not recorded or used.) |
+| 2026-11-28 | Section 3: redistricted counties kept in the main test instead of dropped; contested rule applied to the whole county when its districts changed. Section 9, item 3: robustness checks (a) and (b) added | Texas and Ohio have new maps (26 of 88 Ohio counties changed). Data centers cluster in large metro counties, which redistricting tends to split, so dropping them could remove many treated counties and change the population being tested. Decided before any results were analysed. |
