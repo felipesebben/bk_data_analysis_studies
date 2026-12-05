@@ -68,6 +68,9 @@ For each source answer:
   - Georgia: each contest has two extra rows with no party, `Total Votes` and `Ballots Cast`. Drop them, or the county total counts votes twice.
   - Georgia: county names end in " County" (`Appling County`). Remove the suffix and upper-case to match MEDSL (all 159 match).
   - Georgia: some office names are bilingual (Spanish text added). Filter U.S. House rows on the start of the name, `US House of Representatives`.
+  - Georgia: **Check 4 passed** (2026-12-05, frozen file): `County Results` summed by `Contest ID` + `Choice ID` equals `Total Votes` for all 28 House candidate rows (outer merge: 0 differences, 0 unmatched).
+  - Georgia: `Choice ID` is **not** a candidate ID. It is a ballot-position code reused across contests (`23` = Republican, `24` = Democrat in many districts). A candidate is identified only by `Contest ID` + `Choice ID`.
+  - Georgia: District 14's contest ID is `USH14R`, not `USH14`. Don't build the district number by stripping `USH`; take it from the office name. Still open: is there a District 14 special election under another name?
 
 ## 2024 House results
 
