@@ -70,7 +70,10 @@ For each source answer:
   - Georgia: some office names are bilingual (Spanish text added). Filter U.S. House rows on the start of the name, `US House of Representatives`.
   - Georgia: **Check 4 passed** (2026-12-05, frozen file): `County Results` summed by `Contest ID` + `Choice ID` equals `Total Votes` for all 28 House candidate rows (outer merge: 0 differences, 0 unmatched).
   - Georgia: `Choice ID` is **not** a candidate ID. It is a ballot-position code reused across contests (`23` = Republican, `24` = Democrat in many districts). A candidate is identified only by `Contest ID` + `Choice ID`.
-  - Georgia: District 14's contest ID is `USH14R`, not `USH14`. Don't build the district number by stripping `USH`; take it from the office name. Still open: is there a District 14 special election under another name?
+  - Georgia: District 14's contest ID is `USH14R`, not `USH14`. Don't build the district number by stripping `USH`; take it from the office name.
+    - Only two contests in the whole file have an `R` suffix: `USH14R` and `SHD158R` (State House District 158).
+    - Hypothesis tested and **rejected**: `R` = "regular election for a seat that also had a special election in 2026". It fits GA-14 (Marjorie Taylor Greene resigned in January 2026 and the seat was filled by a special election), but not State House District 158: Larry Parrish has held it since 2019 and was re-elected unopposed in 2026, with no vacancy (source: https://www.multistate.us/elections/district?st=GA&chamber=House&d=158, checked 2026-12-14).
+    - The meaning of `R` is **unknown**, and it doesn't affect the analysis. `USH14R` is the only District 14 House contest in the file, which is the 2026-11-03 general election file, so it is the November 2026 general we compare with 2024. The file's only `Special` office is a district attorney special primary, so there is no second District 14 House contest to double count.
 
 ## 2024 House results
 
