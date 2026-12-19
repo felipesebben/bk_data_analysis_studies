@@ -104,6 +104,9 @@ For each source answer:
   - Oregon 2024: blank or inconsistent `party_detailed` / `party_simplified` (about a third of candidate rows blank). Assign party by district and candidate name. Drop `TOTAL VOTES CAST`, `CAST VOTES`, `OVERVOTES`, `UNDERVOTES`.
   - Oregon 2026: statewide export has no county column; `PrecinctsReporting` values look inconsistent (`0/218` for District 1).
   - Oregon 2026 county exports: no county column (take it from the file name), and a trailing comma in data rows (read with `index_col=False`). Candidate figures checked against the statewide file for Multnomah: all 10 House lines match a statewide line and none exceeds it.
+  - Oregon: **Check 4 passed** (2026-12-19, frozen files of 2026-12-05): the 36 county exports, stacked and summed by `ContestID` + `CandidateID`, equal the statewide export for all 20 House candidate rows (outer merge: 0 differences, 0 unmatched). All 36 files have the statewide 15-column header, and the `ContestID` x `ContestName` pairs of the 6 districts are the same in both.
+  - Oregon: `CandidateID` 9901 is `Write-in` in every district, so a candidate is identified only by `ContestID` + `CandidateID`. The 2026-12-05 export has a Write-in row with votes in all 6 House districts (the 2026-11-28 note "No write-in results" no longer holds). Write-ins drop out of the two-party share in Prepare.
+  - Oregon county file names: spaces became `_` (`hood_river`). Take the county by removing the fixed prefix `or_2026_` and suffix `_2026-12-05`, not by splitting on `_`.
   - Iowa 2026: no party in the county workbook (join from the summary CSV); drop the `Total:` row; use `Total Votes` columns only.
   - Iowa 2024: sum the `ELECTION DAY` and `ABSENTEE` modes. `US HOUSE` rows with no candidate name (3,306) are all write-ins.
   - Ohio: 26 of 88 counties have a different set of districts in 2026 than in 2024 (see Findings in `data_availability.md`).
