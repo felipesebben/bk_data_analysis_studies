@@ -46,6 +46,13 @@ Not needed now. Fill in once the 2024–2026 sources are settled.
 
 > TODO: anything unexpected (states that report by town, missing counties, files that changed between visits, etc.).
 
+### Texas Check 4 (2026-12-28): unresolved
+
+- **District totals** are not in the county file. They are in the statewide response `election/53815` (field `Federal`, base64).
+- **Access:** opening API addresses directly now fails (`turnstile_token_invalid`; script requests got 403). The statewide response could be copied from the browser while the results page loaded it; the county response was not requested by the page that day.
+- **Result:** 86 of 86 candidates matched; 85 county sums are lower than the published totals. The county file (12-05) and statewide file (updated 12-08) are probably different versions.
+- **Next:** a matching pair of files, or the official canvass report.
+
 ### Texas (2026-11-21)
 
 - **No download button.** The SOS results app is a JavaScript app. The data was found by opening the app's main JS file, searching it for `api`, and calling the endpoints. Each response is JSON with a base64-encoded payload that must be decoded.
