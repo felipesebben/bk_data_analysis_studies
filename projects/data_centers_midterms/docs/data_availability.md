@@ -46,12 +46,13 @@ Not needed now. Fill in once the 2024–2026 sources are settled.
 
 > TODO: anything unexpected (states that report by town, missing counties, files that changed between visits, etc.).
 
-### Texas Check 4 (2026-12-28): unresolved
+### Texas Check 4: passed (2026-12-31)
 
 - **District totals** are not in the county file. They are in the statewide response `election/53815` (field `Federal`, base64).
-- **Access:** opening API addresses directly now fails (`turnstile_token_invalid`; script requests got 403). The statewide response could be copied from the browser while the results page loaded it; the county response was not requested by the page that day.
-- **Result:** 86 of 86 candidates matched; 85 county sums are lower than the published totals. The county file (12-05) and statewide file (updated 12-08) are probably different versions.
-- **Next:** a matching pair of files, or the official canvass report.
+- **Access:** opening API addresses directly fails (`turnstile_token_invalid`; script requests got 403). Responses are copied from the browser while the results page loads them.
+- **First run (2026-12-28):** the 12-05 county file against the statewide totals (updated 12-08) matched 86 of 86 candidates, but 85 county sums were lower.
+- **Second run (2026-12-31):** a county file downloaded that day matches the same statewide totals exactly (0 differences, 0 unmatched). The gap was a version mismatch.
+- **Used under a freeze date exception** (README change log, 2026-12-31). Run 1 is also reported without Texas.
 
 ### Texas (2026-11-21)
 
